@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: document-generation-system
+  
+  datasource:
+    url: jdbc:h2:mem:docgen
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  
+  cloud:
+    stream:
+      kafka:
+        binder:
+          brokers: localhost:9092
+      bindings:
+        productEvents-in-0:
+          destination: product-events
+          group: document-generation
+        documentGenerated-out-0:
+          destination: document-generated
+
+server:
+  port: 8080
+
+# Custom application properties
+document-generation:
+  storage:
+    templates-path: ./storage/templates
+    documents-path: ./storage/documents
+    blocks-path: ./storage/blocks
+  approval:
+    enabled: true
+    default-approver: supervisor@company.com
